@@ -1,0 +1,12 @@
+
+{
+  "name": "FUTURE - 365 Days Saving Challenge",
+  "short_name": "FUTURE",
+  "description": "Your personal 365 days saving challenge tracker.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101525",
+  "theme_color": "#101525"
+}
