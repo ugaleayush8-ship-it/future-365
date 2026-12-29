@@ -1,1 +1,412 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101525">
+<title>FUTURE - 365 Saving Challenge</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #101525;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  padding: 20px 15px;
+}
+
+.container {
+  max-width: 600px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  padding: 25px 10px;
+}
+
+.logo {
+  color: #f4c95d;
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 5px;
+}
+
+.subtitle {
+  color: #aab1c3;
+  margin-top: 8px;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.dashboard {
+  background: linear-gradient(135deg, #222e49, #171e30);
+  border: 1px solid #35415a;
+  border-radius: 18px;
+  padding: 22px;
+  margin: 15px 0;
+}
+
+.label {
+  color: #aab1c3;
+  font-size: 13px;
+}
+
+.total {
+  color: #f4c95d;
+  font-size: 38px;
+  font-weight: bold;
+  margin: 10px 0 20px;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stat {
+  flex: 1;
+  background: #101a2d;
+  padding: 13px 8px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  color: #f4c95d;
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.stat span {
+  font-size: 11px;
+  color: #aab1c3;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0 9px;
+  font-size: 13px;
+  color: #c5cad5;
+}
+
+.progress {
+  height: 10px;
+  background: #35415a;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #dba936, #ffe18a);
+  transition: width .3s;
+}
+
+.section-title {
+  margin: 28px 0 15px;
+  font-size: 20px;
+}
+
+.legend {
+  display: flex;
+  gap: 15px;
+  font-size: 11px;
+  color: #aab1c3;
+  margin-bottom: 15px;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.filters button {
+  flex: 1;
+  padding: 10px 5px;
+  border: 1px solid #39445c;
+  border-radius: 9px;
+  background: #1b2438;
+  color: white;
+  font-size: 12px;
+}
+
+.filters button.active {
+  background: #f4c95d;
+  color: #101525;
+  border-color: #f4c95d;
+  font-weight: bold;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 9px;
+}
+
+.day {
+  min-height: 67px;
+  border-radius: 11px;
+  border: 1px solid #39445c;
+  background: #1b2438;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.day strong {
+  font-size: 16px;
+}
+
+.day small {
+  font-size: 10px;
+  color: #aab1c3;
+}
+
+.day.saved {
+  background: #214c3c;
+  border-color: #4caa7d;
+}
+
+.day.saved small {
+  color: #b6f1d0;
+}
+
+.day:active {
+  transform: scale(.94);
+}
+
+.instructions {
+  margin-top: 25px;
+  padding: 17px;
+  background: #1b2438;
+  border-radius: 12px;
+  color: #b8c0d0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.reset {
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px;
+  background: transparent;
+  color: #ff8c8c;
+  border: 1px solid #774747;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  color: #737e94;
+  font-size: 11px;
+  padding: 25px 0;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">FUTURE</div>
+  <div class="subtitle">365 DAYS SAVING CHALLENGE</div>
+</header>
+
+<section class="dashboard">
+  <div class="label">YOUR TOTAL SAVINGS</div>
+  <div class="total" id="total">₹0</div>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="completed">0</strong>
+      <span>Days Saved</span>
+    </div>
+    <div class="stat">
+      <strong id="remaining">365</strong>
+      <span>Days Left</span>
+    </div>
+    <div class="stat">
+      <strong id="percentage">0%</strong>
+      <span>Completed</span>
+    </div>
+  </div>
+
+  <div class="progress-info">
+    <span>Challenge Progress</span>
+    <span id="progressText">0 / 365</span>
+  </div>
+
+  <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+</section>
+
+<h2 class="section-title">Your 365 Days</h2>
+
+<div class="legend">
+  <span>⬜ Pending</span>
+  <span>🟩 Saved</span>
+  <span>Tap a day to save</span>
+</div>
+
+<div class="filters">
+  <button class="active" onclick="setFilter('all',this)">All Days</button>
+  <button onclick="setFilter('saved',this)">Saved</button>
+  <button onclick="setFilter('pending',this)">Pending</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="instructions">
+  <strong>HOW TO PLAY</strong><br>
+  1. Each day has a saving target equal to its day number.<br>
+  2. Save that amount in real life.<br>
+  3. Tap the corresponding day to mark it saved.<br>
+  4. Your savings and progress update automatically.<br><br>
+  Complete all 365 days to save <strong>₹66,795!</strong>
+</div>
+
+<button class="reset" onclick="resetChallenge()">
+  Reset Challenge
+</button>
+
+<footer>
+  FUTURE © 2026 · SAVE TODAY. BUILD TOMORROW.
+</footer>
+
+</div>
+
+<script>
+const STORAGE_KEY = "future365_saved_days";
+
+let savedDays = [];
+
+try {
+  savedDays = JSON.parse(
+    localStorage.getItem(STORAGE_KEY) || "[]"
+  );
+
+  if (!Array.isArray(savedDays)) savedDays = [];
+} catch {
+  savedDays = [];
+}
+
+let currentFilter = "all";
+
+function saveData() {
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(savedDays)
+  );
+}
+
+function render() {
+  const total = savedDays.reduce(
+    (sum, day) => sum + day, 0
+  );
+
+  const count = savedDays.length;
+  const percentage = Math.round(count / 365 * 100);
+
+  document.getElementById("total").textContent =
+    "₹" + total.toLocaleString("en-IN");
+
+  document.getElementById("completed").textContent = count;
+  document.getElementById("remaining").textContent = 365 - count;
+  document.getElementById("percentage").textContent = percentage + "%";
+
+  document.getElementById("progressText").textContent =
+    count + " / 365";
+
+  document.getElementById("progressBar").style.width =
+    percentage + "%";
+
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+
+  for (let day = 1; day <= 365; day++) {
+    const isSaved = savedDays.includes(day);
+
+    if (currentFilter === "saved" && !isSaved) continue;
+    if (currentFilter === "pending" && isSaved) continue;
+
+    const button = document.createElement("button");
+    button.className = "day" + (isSaved ? " saved" : "");
+
+    button.innerHTML = `
+      <strong>${isSaved ? "✓ " : ""}Day ${day}</strong>
+      <small>₹${day}</small>
+    `;
+
+    button.setAttribute(
+      "aria-label",
+      "Day " + day + ", ₹" + day +
+      (isSaved ? ", saved" : ", pending")
+    );
+
+    button.onclick = () => toggleDay(day);
+
+    grid.appendChild(button);
+  }
+}
+
+function toggleDay(day) {
+  if (savedDays.includes(day)) {
+    savedDays = savedDays.filter(d => d !== day);
+  } else {
+    savedDays.push(day);
+  }
+
+  saveData();
+  render();
+}
+
+function setFilter(filter, button) {
+  currentFilter = filter;
+
+  document.querySelectorAll(".filters button")
+    .forEach(btn => btn.classList.remove("active"));
+
+  button.classList.add("active");
+  render();
+}
+
+function resetChallenge() {
+  if (confirm("Are you sure you want to reset all savings?")) {
+    savedDays = [];
+    saveData();
+    currentFilter = "all";
+
+    document.querySelectorAll(".filters button")
+      .forEach(btn => btn.classList.remove("active"));
+
+    document.querySelector(".filters button")
+      .classList.add("active");
+
+    render();
+  }
+}
+
+render();
+</script>
+
+</body>
+</html>
+
