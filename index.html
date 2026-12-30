@@ -5,489 +5,1110 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101525">
+<title>FUTURE - 365 Days Saving Challenge</title>
+
 <link rel="manifest" href="./manifest.json">
-<title>FUTURE - Random Saving Challenge</title>
 
 <style>
-* {
-  box-sizing: border-box;
+:root{
+  --bg:#101525;
+  --card:#192238;
+  --card2:#202c45;
+  --gold:#e8bd59;
+  --gold2:#f6d98d;
+  --text:#f5f5f5;
+  --muted:#aab3c5;
+  --green:#5bd49a;
+  --red:#ef7373;
+  --border:#34415b;
 }
-
-body {
-  margin: 0;
-  padding: 20px;
-  background: #101525;
-  color: #ffffff;
-  font-family: Arial, sans-serif;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
 }
-
-.container {
-  max-width: 650px;
-  margin: auto;
+header{
+  padding:22px 16px 14px;
+  text-align:center;
 }
-
-header {
-  text-align: center;
-  margin: 15px 0 25px;
+.logo{
+  color:var(--gold);
+  font-size:30px;
+  font-weight:900;
+  letter-spacing:4px;
 }
-
-.logo {
-  color: #e8bd62;
-  font-size: 34px;
-  font-weight: bold;
-  letter-spacing: 5px;
+.subtitle{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:5px;
 }
-
-.subtitle {
-  color: #9da6bd;
-  font-size: 13px;
-  margin-top: 7px;
+main{
+  width:min(100%,650px);
+  margin:auto;
+  padding:0 14px 90px;
 }
-
-.card {
-  background: #1a2237;
-  padding: 20px;
-  border-radius: 17px;
-  margin-bottom: 15px;
-  border: 1px solid #303b55;
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:16px;
+  margin:12px 0;
 }
-
-.card h3 {
-  margin: 0 0 12px;
-  color: #c5cde0;
-  font-size: 14px;
+.hero{
+  background:linear-gradient(135deg,#26334f,#182238);
+  border-color:#786039;
 }
-
-.total {
-  color: #e8bd62;
-  font-size: 35px;
-  font-weight: bold;
+.small-label{
+  color:var(--muted);
+  font-size:12px;
 }
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+.total{
+  color:var(--gold2);
+  font-size:34px;
+  font-weight:bold;
+  margin:8px 0;
 }
-
-.stat {
-  background: #222d45;
-  padding: 15px;
-  border-radius: 12px;
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
 }
-
-.stat strong {
-  display: block;
-  font-size: 23px;
-  color: #e8bd62;
-  margin-top: 8px;
+.stat{
+  background:var(--card2);
+  padding:12px 7px;
+  border-radius:12px;
+  text-align:center;
 }
-
-.progress-bg {
-  background: #303b55;
-  height: 10px;
-  border-radius: 20px;
-  overflow: hidden;
-  margin-top: 12px;
+.stat strong{
+  display:block;
+  color:var(--gold);
+  font-size:20px;
+  margin-bottom:5px;
 }
-
-.progress-fill {
-  background: #e8bd62;
-  height: 100%;
-  width: 0%;
-  transition: width .3s;
+.stat span{
+  color:var(--muted);
+  font-size:10px;
 }
-
-.progress-text {
-  color: #aab3c8;
-  font-size: 12px;
-  margin-top: 9px;
+.progress-track{
+  height:9px;
+  background:#303c53;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:12px;
 }
-
-.filters {
-  display: flex;
-  gap: 8px;
-  margin: 15px 0;
+.progress-fill{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#c99a3c,#f6d98d);
+  border-radius:20px;
 }
-
-.filters button {
-  flex: 1;
-  padding: 10px 5px;
-  border: 1px solid #46516a;
-  background: #1a2237;
-  color: white;
-  border-radius: 8px;
+.section-title{
+  font-size:17px;
+  font-weight:bold;
+  margin:5px 0 13px;
 }
-
-.filters button.active {
-  background: #e8bd62;
-  color: #101525;
-  border-color: #e8bd62;
-  font-weight: bold;
+input,select{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:#111b2e;
+  color:white;
+  font-size:15px;
+  outline:none;
 }
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 9px;
+button{
+  border:0;
+  border-radius:10px;
+  padding:11px 14px;
+  font-weight:bold;
+  cursor:pointer;
 }
-
-.day {
-  min-height: 65px;
-  border: 1px solid #3b4761;
-  border-radius: 10px;
-  background: #1a2237;
-  color: white;
-  cursor: pointer;
-  padding: 6px 2px;
+.primary{
+  background:var(--gold);
+  color:#172033;
 }
-
-.day.saved {
-  background: #263d35;
-  border-color: #62c99a;
+.secondary{
+  background:var(--card2);
+  color:var(--text);
+  border:1px solid var(--border);
 }
-
-.day .number {
-  display: block;
-  font-size: 12px;
-  color: #aab3c8;
+.danger{
+  background:#572d39;
+  color:#ffd6d6;
 }
-
-.day .amount {
-  display: block;
-  font-size: 13px;
-  font-weight: bold;
-  margin-top: 7px;
-  color: #e8bd62;
+button:active{transform:scale(.98)}
+.form-row{
+  display:flex;
+  gap:8px;
+  margin-top:10px;
 }
-
-.day.saved .amount {
-  color: #80e0ad;
+.form-row>*{flex:1;min-width:0}
+.calendar{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:7px;
 }
-
-.day:active {
-  transform: scale(.96);
+.day{
+  aspect-ratio:1;
+  border-radius:9px;
+  background:var(--card2);
+  border:1px solid var(--border);
+  color:white;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  padding:2px;
+  font-size:12px;
 }
-
-button {
-  cursor: pointer;
+.day.saved{
+  background:#34452f;
+  border-color:#719b5b;
+  color:#d9ffd0;
 }
-
-.modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.75);
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  z-index: 5;
+.day .tick{
+  font-size:9px;
+  color:var(--gold2);
 }
-
-.modal-box {
-  width: 100%;
-  max-width: 350px;
-  background: #1a2237;
-  border: 1px solid #e8bd62;
-  border-radius: 16px;
-  padding: 22px;
+.filters{
+  display:flex;
+  gap:7px;
+  margin-bottom:12px;
 }
-
-.modal-box h2 {
-  margin-top: 0;
+.filters button{
+  flex:1;
+  padding:9px 4px;
+  font-size:11px;
 }
-
-.modal-box input {
-  width: 100%;
-  padding: 13px;
-  margin: 12px 0;
-  border-radius: 8px;
-  border: 1px solid #59647d;
-  background: #101525;
-  color: white;
-  font-size: 18px;
+.active-filter{
+  background:var(--gold);
+  color:#182033;
 }
-
-.modal-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+.entry{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
 }
-
-.modal-actions button {
-  flex: 1;
-  padding: 11px;
-  border: none;
-  border-radius: 8px;
-  font-weight: bold;
+.entry:last-child{border-bottom:0}
+.entry-info{min-width:0}
+.entry-info strong{display:block;font-size:14px}
+.entry-info small{
+  color:var(--muted);
+  font-size:11px;
 }
-
-.save-btn {
-  background: #e8bd62;
-  color: #101525;
+.entry-amount{
+  color:var(--gold2);
+  font-weight:bold;
+  white-space:nowrap;
 }
-
-.remove-btn {
-  background: #a94444;
-  color: white;
+.entry-actions{
+  display:flex;
+  gap:5px;
 }
-
-.cancel-btn {
-  background: #39445b;
-  color: white;
+.entry-actions button{
+  padding:7px 9px;
+  font-size:11px;
 }
-
-.note {
-  text-align: center;
-  color: #8f9ab2;
-  font-size: 12px;
-  margin: 25px 0;
+.hidden{display:none!important}
+.nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:#151f34;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-around;
+  padding:8px 2px max(8px,env(safe-area-inset-bottom));
+  z-index:5;
 }
-
+.nav button{
+  background:transparent;
+  color:var(--muted);
+  padding:7px 4px;
+  font-size:10px;
+  flex:1;
+}
+.nav button.active{color:var(--gold)}
+.nav span{
+  display:block;
+  font-size:18px;
+  margin-bottom:3px;
+}
+.badges{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+.badge-card{
+  background:var(--card2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px 8px;
+  text-align:center;
+  opacity:.45;
+}
+.badge-card.unlocked{
+  opacity:1;
+  border-color:#9c7c3c;
+}
+.badge-icon{font-size:25px}
+.badge-card strong{
+  display:block;
+  margin:7px 0 4px;
+  color:var(--gold2);
+}
+.badge-card small{color:var(--muted)}
+.bar-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:12px 0;
+  font-size:12px;
+}
+.bar-label{width:75px;color:var(--muted)}
+.bar-track{
+  flex:1;
+  height:13px;
+  background:#303c53;
+  border-radius:10px;
+  overflow:hidden;
+}
+.bar-fill{
+  height:100%;
+  background:linear-gradient(90deg,#bd8d35,#f6d98d);
+  border-radius:10px;
+}
+.bar-value{
+  width:65px;
+  text-align:right;
+  color:var(--gold2);
+}
+.modal{
+  position:fixed;
+  inset:0;
+  background:#000b;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  z-index:10;
+}
+.modal.show{display:flex}
+.modal-box{
+  width:100%;
+  max-width:380px;
+  background:var(--card);
+  border:1px solid #8e713b;
+  border-radius:17px;
+  padding:20px;
+}
+.modal-box h3{color:var(--gold2);margin-top:0}
+.modal-box p{color:var(--muted);font-size:14px;line-height:1.5}
+.modal-actions{
+  display:flex;
+  gap:9px;
+  margin-top:18px;
+}
+.modal-actions button{flex:1}
+.empty{
+  color:var(--muted);
+  text-align:center;
+  padding:20px 5px;
+  font-size:13px;
+}
+.note{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+}
 </style>
 </head>
 
 <body>
 
-<div class="container">
-
 <header>
   <div class="logo">FUTURE</div>
-  <div class="subtitle">365 DAYS • RANDOM SAVING CHALLENGE</div>
+  <div class="subtitle">365 DAYS RANDOM SAVING CHALLENGE</div>
 </header>
 
-<div class="card">
-  <h3>TOTAL SAVINGS</h3>
-  <div class="total" id="total">₹0</div>
-  <div class="progress-bg">
-    <div class="progress-fill" id="progress"></div>
-  </div>
-  <div class="progress-text" id="progressText">0 of 365 days completed</div>
-</div>
+<main>
 
-<div class="stats">
-  <div class="stat">
-    <span>Saved Days</span>
-    <strong id="savedCount">0</strong>
-  </div>
-  <div class="stat">
-    <span>Pending Days</span>
-    <strong id="pendingCount">365</strong>
-  </div>
-</div>
+<!-- HOME -->
+<section id="homePage">
 
-<div class="card" style="margin-top:15px">
-  <h3>YOUR SAVING CALENDAR</h3>
-  <p style="color:#9da6bd;font-size:13px">
-    Tap any day and enter the amount you saved.
-  </p>
-
-  <div class="filters">
-    <button class="active" onclick="setFilter('all',this)">All</button>
-    <button onclick="setFilter('saved',this)">Saved</button>
-    <button onclick="setFilter('pending',this)">Pending</button>
+  <div class="card hero">
+    <div class="small-label">YOUR TOTAL SAVINGS</div>
+    <div class="total" id="totalAmount">₹0</div>
+    <div class="small-label" id="progressText">0 of 365 days completed</div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
   </div>
 
-  <div class="grid" id="calendar"></div>
-</div>
+  <div class="stats-grid">
+    <div class="stat">
+      <strong id="savedCount">0</strong>
+      <span>SAVED DAYS</span>
+    </div>
+    <div class="stat">
+      <strong id="pendingCount">365</strong>
+      <span>PENDING</span>
+    </div>
+    <div class="stat">
+      <strong id="averageAmount">₹0</strong>
+      <span>AVERAGE</span>
+    </div>
+  </div>
 
-<div class="note">
-  Small savings today. A better future tomorrow.
-  <br><br>
-  FUTURE © 2026
-</div>
+  <div class="card">
+    <div class="section-title">Save Today's Challenge</div>
+    <div class="small-label">Select any day from 1 to 365</div>
+    <div class="form-row">
+      <select id="daySelect"></select>
+      <input id="amountInput" type="number" min="1" max="365"
+        placeholder="Amount ₹">
+    </div>
+    <button class="primary" style="width:100%;margin-top:10px"
+      onclick="saveAmount()">Save Amount</button>
+    <p class="note">You can choose any challenge day and any amount between ₹1 and ₹365.</p>
+  </div>
 
-</div>
+  <div class="card">
+    <div class="section-title">365 Days Calendar</div>
+    <div class="filters">
+      <button id="filterAll" class="active-filter" onclick="setFilter('all')">All</button>
+      <button id="filterSaved" class="secondary" onclick="setFilter('saved')">Saved</button>
+      <button id="filterPending" class="secondary" onclick="setFilter('pending')">Pending</button>
+    </div>
+    <div class="calendar" id="calendar"></div>
+  </div>
 
-<div class="modal" id="modal">
+  <div class="card">
+    <div class="section-title">Recent Savings</div>
+    <div id="recentList"></div>
+  </div>
+
+</section>
+
+<!-- HISTORY -->
+<section id="historyPage" class="hidden">
+  <div class="card">
+    <div class="section-title">Complete Savings History</div>
+    <p class="note">Every save, edit and removal is recorded with its date and time.</p>
+    <div id="historyList"></div>
+  </div>
+</section>
+
+<!-- STATISTICS -->
+<section id="statsPage" class="hidden">
+  <div class="card">
+    <div class="section-title">Calendar Month Statistics</div>
+    <p class="note">Savings are grouped by the actual calendar month in which you saved them.</p>
+    <div id="monthlyStats"></div>
+  </div>
+  <div class="card">
+    <div class="section-title">Yearly Summary</div>
+    <div id="yearlyStats"></div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievementsPage" class="hidden">
+  <div class="card">
+    <div class="section-title">Your Achievements</div>
+    <p class="note">Badges unlock as you complete more challenge days.</p>
+    <div class="badges" id="badges"></div>
+  </div>
+</section>
+
+<!-- BACKUP -->
+<section id="backupPage" class="hidden">
+  <div class="card">
+    <div class="section-title">Backup Your Data</div>
+    <p class="note">Download a backup file to keep your savings and history safe.</p>
+    <button class="primary" style="width:100%" onclick="exportBackup()">Download Backup</button>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Restore Your Data</div>
+    <p class="note">Choose a previously downloaded FUTURE backup JSON file.</p>
+    <input type="file" id="restoreFile" accept=".json,application/json">
+    <button class="primary" style="width:100%;margin-top:10px"
+      onclick="restoreBackup()">Restore Backup</button>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settingsPage" class="hidden">
+  <div class="card">
+    <div class="section-title">Settings</div>
+    <p class="note">Your data is stored locally in this browser on your device.</p>
+    <button class="danger" style="width:100%" onclick="resetAll()">
+      Reset All Savings
+    </button>
+    <p class="note">Reset removes your saved challenge data and history. Download a backup first if you want to keep it.</p>
+  </div>
+  <div class="card">
+    <div class="section-title">About FUTURE</div>
+    <p class="note">FUTURE is your personal 365-day random savings challenge tracker.</p>
+    <p class="note">Build a saving habit, one day at a time.</p>
+  </div>
+</section>
+
+</main>
+
+<nav class="nav">
+  <button class="active" onclick="showPage('homePage',this)"><span>⌂</span>Home</button>
+  <button onclick="showPage('historyPage',this)"><span>◷</span>History</button>
+  <button onclick="showPage('statsPage',this)"><span>▥</span>Stats</button>
+  <button onclick="showPage('achievementsPage',this)"><span>🏆</span>Badges</button>
+  <button onclick="showPage('backupPage',this)"><span>⇧</span>Backup</button>
+  <button onclick="showPage('settingsPage',this)"><span>⚙</span>Settings</button>
+</nav>
+
+<!-- CONFIRMATION MODAL -->
+<div class="modal" id="confirmModal">
   <div class="modal-box">
-    <h2 id="modalTitle">Day 1</h2>
-    <p style="color:#aab3c8;font-size:13px">
-      Enter your saved amount (₹1 – ₹365).
-    </p>
-
-    <input
-      type="number"
-      id="amountInput"
-      min="1"
-      max="365"
-      placeholder="Enter amount"
-    >
-
+    <h3 id="modalTitle">Confirm Action</h3>
+    <p id="modalMessage"></p>
     <div class="modal-actions">
-      <button class="save-btn" onclick="saveAmount()">Save</button>
-      <button class="remove-btn" id="removeBtn" onclick="removeAmount()">Remove</button>
-      <button class="cancel-btn" onclick="closeModal()">Cancel</button>
+      <button class="secondary" onclick="closeModal()">Cancel</button>
+      <button class="danger" id="confirmButton" onclick="confirmAction()">Confirm</button>
     </div>
   </div>
 </div>
 
 <script>
-const STORAGE_KEY = "future365_random_savings";
+const STORAGE_KEY = "future365_ultimate_data";
 
-let savings = {};
+let data = {
+  savings: {},
+  history: []
+};
 
-let filter = "all";
-let selectedDay = null;
+let currentFilter = "all";
+let pendingAction = null;
 
-function loadData() {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY);
+const months = [
+  "January","February","March","April","May","June",
+  "July","August","September","October","November","December"
+];
 
-    if (stored) {
-      savings = JSON.parse(stored) || {};
-    } else {
-      // Migrate the previous fixed-challenge data if present.
-      const oldData = JSON.parse(
-        localStorage.getItem("future365_saved_days") || "[]"
-      );
+function makeId(){
+  return Date.now().toString(36) + Math.random().toString(36).slice(2);
+}
 
-      oldData.forEach(day => {
-        if (Number.isInteger(day) && day >= 1 && day <= 365) {
-          savings[day] = day;
-        }
-      });
+function validAmount(value){
+  const n = Number(value);
+  return Number.isInteger(n) && n >= 1 && n <= 365;
+}
+
+function formatMoney(value){
+  return "₹" + Number(value || 0).toLocaleString("en-IN");
+}
+
+function formatDate(value){
+  return new Date(value).toLocaleString("en-IN",{
+    day:"2-digit",
+    month:"short",
+    year:"numeric",
+    hour:"2-digit",
+    minute:"2-digit"
+  });
+}
+
+function loadData(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+
+    if(raw){
+      const parsed = JSON.parse(raw);
+      if(parsed && typeof parsed === "object"){
+        data.savings = parsed.savings || {};
+        data.history = Array.isArray(parsed.history) ? parsed.history : [];
+        return;
+      }
     }
-  } catch (error) {
-    savings = {};
+
+    // Migrate data from the earlier app version.
+    const oldRaw =
+      localStorage.getItem("future365_random_savings") ||
+      localStorage.getItem("future365_saved_days");
+
+    if(oldRaw){
+      const old = JSON.parse(oldRaw);
+      const oldSavings = old.savings || old;
+      if(oldSavings && typeof oldSavings === "object"){
+        Object.keys(oldSavings).forEach(day=>{
+          const amount = Number(
+            typeof oldSavings[day] === "object"
+              ? oldSavings[day].amount
+              : oldSavings[day]
+          );
+
+          if(validAmount(amount) && Number(day)>=1 && Number(day)<=365){
+            const now = new Date().toISOString();
+            data.savings[day] = {
+              amount,
+              savedAt:now,
+              updatedAt:now
+            };
+          }
+        });
+      }
+    }
+  }catch(error){
+    console.error("Data loading error",error);
   }
 }
 
-function saveData() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(savings));
+function persist(){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
 }
 
-function formatMoney(value) {
-  return "₹" + Number(value).toLocaleString("en-IN");
+function addHistory(day,action,oldAmount,newAmount){
+  data.history.unshift({
+    id:makeId(),
+    day:Number(day),
+    action,
+    oldAmount:oldAmount ?? null,
+    newAmount:newAmount ?? null,
+    date:new Date().toISOString()
+  });
 }
 
-function updateDashboard() {
-  const days = Object.keys(savings);
-  const total = Object.values(savings).reduce(
-    (sum, amount) => sum + Number(amount), 0
+function getTotal(){
+  return Object.values(data.savings)
+    .reduce((sum,item)=>sum+Number(item.amount || 0),0);
+}
+
+function getSavedCount(){
+  return Object.keys(data.savings).length;
+}
+
+function saveAmount(){
+  const day = Number(document.getElementById("daySelect").value);
+  const amount = Number(document.getElementById("amountInput").value);
+
+  if(!validAmount(amount)){
+    alert("Please enter an amount between ₹1 and ₹365.");
+    return;
+  }
+
+  if(day<1 || day>365){
+    alert("Please select a valid challenge day.");
+    return;
+  }
+
+  const existing = data.savings[day];
+  const now = new Date().toISOString();
+
+  if(existing){
+    const oldAmount = Number(existing.amount);
+
+    if(oldAmount === amount){
+      alert("This amount is already saved for this day.");
+      return;
+    }
+
+    data.savings[day] = {
+      amount,
+      savedAt:existing.savedAt || now,
+      updatedAt:now
+    };
+
+    addHistory(day,"Edited",oldAmount,amount);
+  }else{
+    data.savings[day] = {
+      amount,
+      savedAt:now,
+      updatedAt:now
+    };
+
+    addHistory(day,"Saved",null,amount);
+  }
+
+  persist();
+  document.getElementById("amountInput").value="";
+  renderAll();
+  alert("Your savings have been saved!");
+}
+
+function openEdit(day){
+  const item = data.savings[day];
+  if(!item)return;
+
+  document.getElementById("daySelect").value=day;
+  document.getElementById("amountInput").value=item.amount;
+  document.getElementById("amountInput").focus();
+  showPage("homePage",document.querySelector(".nav button"));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function askRemove(day){
+  pendingAction = ()=>{
+    const oldAmount = Number(data.savings[day].amount);
+    addHistory(day,"Removed",oldAmount,null);
+    delete data.savings[day];
+    persist();
+    renderAll();
+  };
+
+  openModal(
+    "Remove Savings?",
+    "Do you want to remove the saved amount for Day "+day+"? This action will be recorded in History."
   );
-
-  const count = days.length;
-  const percentage = (count / 365) * 100;
-
-  document.getElementById("total").textContent =
-    formatMoney(total);
-
-  document.getElementById("savedCount").textContent = count;
-
-  document.getElementById("pendingCount").textContent =
-    365 - count;
-
-  document.getElementById("progress").style.width =
-    percentage + "%";
-
-  document.getElementById("progressText").textContent =
-    count + " of 365 days completed (" +
-    percentage.toFixed(1) + "%)";
 }
 
-function renderCalendar() {
-  const calendar = document.getElementById("calendar");
-  calendar.innerHTML = "";
+function resetAll(){
+  pendingAction = ()=>{
+    const total = getTotal();
+    const count = getSavedCount();
 
-  for (let day = 1; day <= 365; day++) {
-    const isSaved = savings[day] !== undefined;
+    data.history.unshift({
+      id:makeId(),
+      day:0,
+      action:"Reset all savings",
+      oldAmount:total,
+      newAmount:null,
+      date:new Date().toISOString(),
+      note:count+" saved days cleared"
+    });
 
-    if (filter === "saved" && !isSaved) continue;
-    if (filter === "pending" && isSaved) continue;
+    data.savings={};
+    persist();
+    renderAll();
+  };
 
-    const button = document.createElement("button");
+  openModal(
+    "Reset All Savings?",
+    "This will clear all current savings. The reset event will remain in History. Download a backup first if you need one."
+  );
+}
 
-    button.className = "day" + (isSaved ? " saved" : "");
+function openModal(title,message){
+  document.getElementById("modalTitle").textContent=title;
+  document.getElementById("modalMessage").textContent=message;
+  document.getElementById("confirmModal").classList.add("show");
+}
 
-    const number = document.createElement("span");
-    number.className = "number";
-    number.textContent = "DAY " + day;
+function closeModal(){
+  document.getElementById("confirmModal").classList.remove("show");
+  pendingAction=null;
+}
 
-    const amount = document.createElement("span");
-    amount.className = "amount";
-    amount.textContent = isSaved
-      ? formatMoney(savings[day])
-      : "PENDING";
+function confirmAction(){
+  const action=pendingAction;
+  closeModal();
+  if(action)action();
+}
 
+function setFilter(filter){
+  currentFilter=filter;
+
+  ["All","Saved","Pending"].forEach(name=>{
+    const button=document.getElementById("filter"+name);
+    button.className="secondary";
+  });
+
+  document.getElementById(
+    "filter"+filter.charAt(0).toUpperCase()+filter.slice(1)
+  ).className="active-filter";
+
+  renderCalendar();
+}
+
+function renderCalendar(){
+  const calendar=document.getElementById("calendar");
+  calendar.innerHTML="";
+
+  for(let day=1;day<=365;day++){
+    const saved=!!data.savings[day];
+
+    if(currentFilter==="saved" && !saved)continue;
+    if(currentFilter==="pending" && saved)continue;
+
+    const button=document.createElement("button");
+    button.className="day"+(saved?" saved":"");
+
+    const number=document.createElement("strong");
+    number.textContent=day;
     button.appendChild(number);
-    button.appendChild(amount);
 
-    button.addEventListener("click", () => openModal(day));
+    const small=document.createElement("span");
+    small.className="tick";
+    small.textContent=saved ? "✓ SAVED" : "PENDING";
+    button.appendChild(small);
+
+    button.onclick=()=>{
+      document.getElementById("daySelect").value=day;
+      if(saved){
+        document.getElementById("amountInput").value=data.savings[day].amount;
+      }else{
+        document.getElementById("amountInput").value="";
+      }
+      document.getElementById("amountInput").focus();
+      window.scrollTo({top:0,behavior:"smooth"});
+    };
 
     calendar.appendChild(button);
   }
 }
 
-function setFilter(value, button) {
-  filter = value;
+function renderHome(){
+  const total=getTotal();
+  const count=getSavedCount();
+  const pending=365-count;
+  const average=count ? Math.round(total/count) : 0;
 
-  document.querySelectorAll(".filters button").forEach(btn => {
-    btn.classList.remove("active");
-  });
+  document.getElementById("totalAmount").textContent=formatMoney(total);
+  document.getElementById("savedCount").textContent=count;
+  document.getElementById("pendingCount").textContent=pending;
+  document.getElementById("averageAmount").textContent=formatMoney(average);
+  document.getElementById("progressText").textContent=
+    count+" of 365 days completed ("+(count/365*100).toFixed(1)+"%)";
+  document.getElementById("progressBar").style.width=(count/365*100)+"%";
 
-  button.classList.add("active");
-  renderCalendar();
+  const recent=document.getElementById("recentList");
+  recent.innerHTML="";
+
+  const entries=Object.keys(data.savings)
+    .map(day=>({day:Number(day),...data.savings[day]}))
+    .sort((a,b)=>new Date(b.updatedAt)-new Date(a.updatedAt))
+    .slice(0,5);
+
+  if(!entries.length){
+    recent.innerHTML='<div class="empty">No savings yet. Start your challenge!</div>';
+  }else{
+    entries.forEach(item=>{
+      recent.appendChild(makeEntry(item.day,item.amount,item.updatedAt));
+    });
+  }
 }
 
-function openModal(day) {
-  selectedDay = day;
+function makeEntry(day,amount,date){
+  const row=document.createElement("div");
+  row.className="entry";
 
-  document.getElementById("modalTitle").textContent =
-    "Day " + day;
+  const info=document.createElement("div");
+  info.className="entry-info";
 
-  document.getElementById("amountInput").value =
-    savings[day] !== undefined ? savings[day] : "";
+  const title=document.createElement("strong");
+  title.textContent="Day "+day;
 
-  document.getElementById("removeBtn").style.display =
-    savings[day] !== undefined ? "block" : "none";
+  const time=document.createElement("small");
+  time.textContent=date ? formatDate(date) : "";
 
-  document.getElementById("modal").style.display = "flex";
+  info.append(title,time);
+
+  const value=document.createElement("div");
+  value.className="entry-amount";
+  value.textContent=formatMoney(amount);
+
+  const actions=document.createElement("div");
+  actions.className="entry-actions";
+
+  const edit=document.createElement("button");
+  edit.className="secondary";
+  edit.textContent="Edit";
+  edit.onclick=()=>openEdit(day);
+
+  const remove=document.createElement("button");
+  remove.className="danger";
+  remove.textContent="×";
+  remove.onclick=()=>askRemove(day);
+
+  actions.append(edit,remove);
+  row.append(info,value,actions);
+  return row;
 }
 
-function closeModal() {
-  document.getElementById("modal").style.display = "none";
-  selectedDay = null;
-}
+function renderHistory(){
+  const list=document.getElementById("historyList");
+  list.innerHTML="";
 
-function saveAmount() {
-  const input = document.getElementById("amountInput");
-  const amount = Number(input.value);
-
-  if (!Number.isInteger(amount) || amount < 1 || amount > 365) {
-    alert("Please enter an amount between ₹1 and ₹365.");
+  if(!data.history.length){
+    list.innerHTML='<div class="empty">No history available yet.</div>';
     return;
   }
 
-  savings[selectedDay] = amount;
+  data.history.forEach(item=>{
+    const row=document.createElement("div");
+    row.className="entry";
 
-  saveData();
-  closeModal();
-  updateDashboard();
-  renderCalendar();
+    const info=document.createElement("div");
+    info.className="entry-info";
+
+    const title=document.createElement("strong");
+    title.textContent=item.day ? "Day "+item.day+" — "+item.action : item.action;
+
+    const date=document.createElement("small");
+    date.textContent=formatDate(item.date);
+
+    const details=document.createElement("small");
+    if(item.action==="Saved"){
+      details.textContent="Saved "+formatMoney(item.newAmount);
+    }else if(item.action==="Edited"){
+      details.textContent=formatMoney(item.oldAmount)+" → "+formatMoney(item.newAmount);
+    }else if(item.action==="Removed"){
+      details.textContent="Removed "+formatMoney(item.oldAmount);
+    }else{
+      details.textContent=item.note || "";
+    }
+
+    info.append(title,date,details);
+    row.append(info);
+    list.appendChild(row);
+  });
 }
 
-function removeAmount() {
-  if (selectedDay === null) return;
+function renderStats(){
+  const totals=Array(12).fill(0);
+  const counts=Array(12).fill(0);
 
-  if (confirm("Remove this day's saved amount?")) {
-    delete savings[selectedDay];
+  Object.values(data.savings).forEach(item=>{
+    if(!item.savedAt)return;
+    const date=new Date(item.savedAt);
+    if(isNaN(date.getTime()))return;
+    const month=date.getMonth();
+    totals[month]+=Number(item.amount || 0);
+    counts[month]++;
+  });
 
-    saveData();
-    closeModal();
-    updateDashboard();
-    renderCalendar();
+  const max=Math.max(...totals,1);
+  const container=document.getElementById("monthlyStats");
+  container.innerHTML="";
+
+  months.forEach((month,index)=>{
+    const row=document.createElement("div");
+    row.className="bar-row";
+
+    const label=document.createElement("div");
+    label.className="bar-label";
+    label.textContent=month;
+
+    const track=document.createElement("div");
+    track.className="bar-track";
+
+    const fill=document.createElement("div");
+    fill.className="bar-fill";
+    fill.style.width=(totals[index]/max*100)+"%";
+    track.appendChild(fill);
+
+    const value=document.createElement("div");
+    value.className="bar-value";
+    value.textContent=formatMoney(totals[index]);
+
+    row.append(label,track,value);
+    container.appendChild(row);
+
+    const countLine=document.createElement("div");
+    countLine.className="note";
+    countLine.style.marginLeft="83px";
+    countLine.textContent=counts[index]+" saving entries";
+    container.appendChild(countLine);
+  });
+
+  const years={};
+  Object.values(data.savings).forEach(item=>{
+    if(!item.savedAt)return;
+    const year=new Date(item.savedAt).getFullYear();
+    years[year]=(years[year]||0)+Number(item.amount||0);
+  });
+
+  const summary=document.getElementById("yearlyStats");
+  summary.innerHTML="";
+
+  const yearKeys=Object.keys(years).sort((a,b)=>b-a);
+
+  if(!yearKeys.length){
+    summary.innerHTML='<div class="empty">Your yearly statistics will appear here.</div>';
+  }else{
+    yearKeys.forEach(year=>{
+      const line=document.createElement("div");
+      line.className="entry";
+
+      const label=document.createElement("strong");
+      label.textContent=year;
+
+      const amount=document.createElement("span");
+      amount.className="entry-amount";
+      amount.textContent=formatMoney(years[year]);
+
+      line.append(label,amount);
+      summary.appendChild(line);
+    });
+  }
+}
+
+function renderBadges(){
+  const levels=[
+    {days:1,name:"First Step",icon:"🌱"},
+    {days:25,name:"Starter Saver",icon:"🥉"},
+    {days:50,name:"Saving Star",icon:"⭐"},
+    {days:100,name:"Century Saver",icon:"💎"},
+    {days:200,name:"Money Master",icon:"👑"},
+    {days:365,name:"Challenge Champion",icon:"🏆"}
+  ];
+
+  const count=getSavedCount();
+  const container=document.getElementById("badges");
+  container.innerHTML="";
+
+  levels.forEach(level=>{
+    const unlocked=count>=level.days;
+    const box=document.createElement("div");
+    box.className="badge-card"+(unlocked?" unlocked":"");
+
+    const icon=document.createElement("div");
+    icon.className="badge-icon";
+    icon.textContent=level.icon;
+
+    const title=document.createElement("strong");
+    title.textContent=level.name;
+
+    const detail=document.createElement("small");
+    detail.textContent=unlocked
+      ? "Unlocked"
+      : level.days+" saved days required";
+
+    box.append(icon,title,detail);
+    container.appendChild(box);
+  });
+}
+
+function renderAll(){
+  renderHome();
+  renderCalendar();
+  renderHistory();
+  renderStats();
+  renderBadges();
+}
+
+function showPage(pageId,button){
+  document.querySelectorAll("main section").forEach(section=>{
+    section.classList.add("hidden");
+  });
+
+  document.getElementById(pageId).classList.remove("hidden");
+
+  document.querySelectorAll(".nav button").forEach(btn=>{
+    btn.classList.remove("active");
+  });
+
+  if(button)button.classList.add("active");
+
+  if(pageId==="statsPage")renderStats();
+  if(pageId==="historyPage")renderHistory();
+  if(pageId==="achievementsPage")renderBadges();
+}
+
+function exportBackup(){
+  const backup={
+    app:"FUTURE",
+    version:2,
+    exportedAt:new Date().toISOString(),
+    data
+  };
+
+  const blob=new Blob(
+    [JSON.stringify(backup,null,2)],
+    {type:"application/json"}
+  );
+
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;
+  link.download="FUTURE-saving-backup.json";
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+function restoreBackup(){
+  const file=document.getElementById("restoreFile").files[0];
+
+  if(!file){
+    alert("Please select a backup file first.");
+    return;
+  }
+
+  const reader=new FileReader();
+
+  reader.onload=()=>{
+    try{
+      const backup=JSON.parse(reader.result);
+      const restored=backup.data || backup;
+
+      if(!restored || typeof restored.savings!=="object"){
+        throw new Error("Invalid backup");
+      }
+
+      const cleanSavings={};
+
+      Object.keys(restored.savings).forEach(day=>{
+        const item=restored.savings[day];
+        const amount=Number(
+          typeof item==="object" ? item.amount : item
+        );
+
+        if(Number(day)>=1 && Number(day)<=365 && validAmount(amount)){
+          const now=new Date().toISOString();
+          cleanSavings[day]={
+            amount,
+            savedAt:item.savedAt || now,
+            updatedAt:item.updatedAt || item.savedAt || now
+          };
+        }
+      });
+
+      pendingAction=()=>{
+        data.savings=cleanSavings;
+        data.history=Array.isArray(restored.history)
+          ? restored.history : [];
+        persist();
+        renderAll();
+        document.getElementById("restoreFile").value="";
+        alert("Backup restored successfully!");
+      };
+
+      openModal(
+        "Restore Backup?",
+        "Restoring will replace your current savings and history with the selected backup."
+      );
+    }catch(error){
+      alert("This file is not a valid FUTURE backup.");
+    }
+  };
+
+  reader.readAsText(file);
+}
+
+function setupDaySelect(){
+  const select=document.getElementById("daySelect");
+  for(let day=1;day<=365;day++){
+    const option=document.createElement("option");
+    option.value=day;
+    option.textContent="Day "+day;
+    select.appendChild(option);
   }
 }
 
 loadData();
-updateDashboard();
-renderCalendar();
+setupDaySelect();
+renderAll();
 
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
     navigator.serviceWorker.register("./service-worker.js")
-      .catch(error => console.log("Service Worker error:", error));
+      .catch(error=>console.log("Service Worker error:",error));
   });
 }
 </script>
